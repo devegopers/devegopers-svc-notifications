@@ -26,7 +26,7 @@ type Notification struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	Slug          string                 `protobuf:"bytes,2,opt,name=slug,proto3" json:"slug,omitempty"`
-	Description   string                 `protobuf:"bytes,3,opt,name=description,proto3" json:"description,omitempty"`
+	Target        string                 `protobuf:"bytes,3,opt,name=target,proto3" json:"target,omitempty"`
 	Tags          string                 `protobuf:"bytes,4,opt,name=tags,proto3" json:"tags,omitempty"`
 	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
 	UpdatedAt     *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
@@ -78,9 +78,9 @@ func (x *Notification) GetSlug() string {
 	return ""
 }
 
-func (x *Notification) GetDescription() string {
+func (x *Notification) GetTarget() string {
 	if x != nil {
-		return x.Description
+		return x.Target
 	}
 	return ""
 }
@@ -110,7 +110,7 @@ type CreatenotificationRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	Slug          string                 `protobuf:"bytes,2,opt,name=slug,proto3" json:"slug,omitempty"`
-	Description   string                 `protobuf:"bytes,3,opt,name=description,proto3" json:"description,omitempty"`
+	Target        string                 `protobuf:"bytes,3,opt,name=target,proto3" json:"target,omitempty"`
 	Tags          string                 `protobuf:"bytes,4,opt,name=tags,proto3" json:"tags,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -160,9 +160,9 @@ func (x *CreatenotificationRequest) GetSlug() string {
 	return ""
 }
 
-func (x *CreatenotificationRequest) GetDescription() string {
+func (x *CreatenotificationRequest) GetTarget() string {
 	if x != nil {
-		return x.Description
+		return x.Target
 	}
 	return ""
 }
@@ -222,7 +222,7 @@ type UpdatenotificationRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	Slug          string                 `protobuf:"bytes,2,opt,name=slug,proto3" json:"slug,omitempty"`
-	Description   string                 `protobuf:"bytes,3,opt,name=description,proto3" json:"description,omitempty"`
+	Target        string                 `protobuf:"bytes,3,opt,name=target,proto3" json:"target,omitempty"`
 	Tags          string                 `protobuf:"bytes,4,opt,name=tags,proto3" json:"tags,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -272,9 +272,9 @@ func (x *UpdatenotificationRequest) GetSlug() string {
 	return ""
 }
 
-func (x *UpdatenotificationRequest) GetDescription() string {
+func (x *UpdatenotificationRequest) GetTarget() string {
 	if x != nil {
-		return x.Description
+		return x.Target
 	}
 	return ""
 }
@@ -590,27 +590,27 @@ var File_model_proto protoreflect.FileDescriptor
 
 const file_model_proto_rawDesc = "" +
 	"\n" +
-	"\vmodel.proto\x12\x17devegoper.svc.golden.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\xde\x01\n" +
+	"\vmodel.proto\x12\x17devegoper.svc.golden.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\xd4\x01\n" +
 	"\fnotification\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
-	"\x04slug\x18\x02 \x01(\tR\x04slug\x12 \n" +
-	"\vdescription\x18\x03 \x01(\tR\vdescription\x12\x12\n" +
+	"\x04slug\x18\x02 \x01(\tR\x04slug\x12\x16\n" +
+	"\x06target\x18\x03 \x01(\tR\x06target\x12\x12\n" +
 	"\x04tags\x18\x04 \x01(\tR\x04tags\x129\n" +
 	"\n" +
 	"created_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
 	"\n" +
-	"updated_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"u\n" +
+	"updated_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"k\n" +
 	"\x19CreatenotificationRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
-	"\x04slug\x18\x02 \x01(\tR\x04slug\x12 \n" +
-	"\vdescription\x18\x03 \x01(\tR\vdescription\x12\x12\n" +
+	"\x04slug\x18\x02 \x01(\tR\x04slug\x12\x16\n" +
+	"\x06target\x18\x03 \x01(\tR\x06target\x12\x12\n" +
 	"\x04tags\x18\x04 \x01(\tR\x04tags\"g\n" +
 	"\x1aCreatenotificationResponse\x12I\n" +
-	"\fnotification\x18\x01 \x01(\v2%.devegoper.svc.golden.v1.notificationR\fnotification\"u\n" +
+	"\fnotification\x18\x01 \x01(\v2%.devegoper.svc.golden.v1.notificationR\fnotification\"k\n" +
 	"\x19UpdatenotificationRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
-	"\x04slug\x18\x02 \x01(\tR\x04slug\x12 \n" +
-	"\vdescription\x18\x03 \x01(\tR\vdescription\x12\x12\n" +
+	"\x04slug\x18\x02 \x01(\tR\x04slug\x12\x16\n" +
+	"\x06target\x18\x03 \x01(\tR\x06target\x12\x12\n" +
 	"\x04tags\x18\x04 \x01(\tR\x04tags\"g\n" +
 	"\x1aUpdatenotificationResponse\x12I\n" +
 	"\fnotification\x18\x01 \x01(\v2%.devegoper.svc.golden.v1.notificationR\fnotification\"+\n" +

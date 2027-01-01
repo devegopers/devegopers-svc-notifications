@@ -6,15 +6,15 @@ import (
 )
 
 type Notification struct {
-	Id          string
-	Slug        string
-	Description string
-	Tags        string
-	CreatedAt   time.Time
-	UpdatedAt   time.Time
+	Id        string
+	Slug      string
+	Target    string
+	Tags      string
+	CreatedAt time.Time
+	UpdatedAt time.Time
 }
 
-func NewNotification(id, slug, description, tags string, createdAt, updatedAt time.Time) (Notification, []error) {
+func NewNotification(id, slug, target, tags string, createdAt, updatedAt time.Time) (Notification, []error) {
 	var errs []error = []error{}
 
 	validId, err := types.NewIdFromString(id)
@@ -27,7 +27,7 @@ func NewNotification(id, slug, description, tags string, createdAt, updatedAt ti
 		errs = append(errs, err)
 	}
 
-	validDescription, err := types.NewDescription(description)
+	validTarget, err := types.NewTarget(target)
 	if err != nil {
 		errs = append(errs, err)
 	}
@@ -42,11 +42,11 @@ func NewNotification(id, slug, description, tags string, createdAt, updatedAt ti
 	}
 
 	return Notification{
-		Id:          validId.Value(),
-		Slug:        validSlug.Value(),
-		Description: validDescription.Value(),
-		Tags:        validTags.Value(),
-		CreatedAt:   createdAt,
-		UpdatedAt:   updatedAt,
+		Id:        validId.Value(),
+		Slug:      validSlug.Value(),
+		Target:    validTarget.Value(),
+		Tags:      validTags.Value(),
+		CreatedAt: createdAt,
+		UpdatedAt: updatedAt,
 	}, nil
 }

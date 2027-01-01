@@ -93,12 +93,12 @@ func (s *Server) List(ctx context.Context, req *ListnotificationsRequest) (*List
 
 func notificationToProto(model models.Notification) *Notification {
 	return &Notification{
-		Id:          model.Id,
-		Slug:        model.Slug,
-		Description: model.Description,
-		Tags:        model.Tags,
-		CreatedAt:   timestamppb.New(model.CreatedAt),
-		UpdatedAt:   timestamppb.New(model.UpdatedAt),
+		Id:        model.Id,
+		Slug:      model.Slug,
+		Target:    model.Target,
+		Tags:      model.Tags,
+		CreatedAt: timestamppb.New(model.CreatedAt),
+		UpdatedAt: timestamppb.New(model.UpdatedAt),
 	}
 }
 

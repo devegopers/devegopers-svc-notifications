@@ -9,7 +9,7 @@ option go_package = "devegopers-svc-notifications/internal/infrastructure/grpc/p
 message notification {
   string id = 1;
   string slug = 2;
-  string description = 3;
+  string target = 3;
   string tags = 4;
   google.protobuf.Timestamp created_at = 5;
   google.protobuf.Timestamp updated_at = 6;
@@ -18,7 +18,7 @@ message notification {
 message CreatenotificationRequest {
   string id = 1;
   string slug = 2;
-  string description = 3;
+  string target = 3;
   string tags = 4;
 }
 
@@ -29,7 +29,7 @@ message CreatenotificationResponse {
 message UpdatenotificationRequest {
   string id = 1;
   string slug = 2;
-  string description = 3;
+  string target = 3;
   string tags = 4;
 }
 
