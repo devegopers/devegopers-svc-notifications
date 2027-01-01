@@ -1,0 +1,68 @@
+syntax = "proto3";
+
+package devegoper.svc.golden.v1;
+
+import "google/protobuf/timestamp.proto";
+
+option go_package = "devegopers-svc-notifications/internal/infrastructure/grpc/pb;pb";
+
+message notification {
+  string id = 1;
+  string slug = 2;
+  string description = 3;
+  string tags = 4;
+  google.protobuf.Timestamp created_at = 5;
+  google.protobuf.Timestamp updated_at = 6;
+}
+
+message CreatenotificationRequest {
+  string id = 1;
+  string slug = 2;
+  string description = 3;
+  string tags = 4;
+}
+
+message CreatenotificationResponse {
+  notification notification = 1;
+}
+
+message UpdatenotificationRequest {
+  string id = 1;
+  string slug = 2;
+  string description = 3;
+  string tags = 4;
+}
+
+message UpdatenotificationResponse {
+  notification notification = 1;
+}
+
+message DeletenotificationRequest {
+  string id = 1;
+}
+
+message DeletenotificationResponse {
+  bool deleted = 1;
+}
+
+message GetnotificationRequest {
+  string id = 1;
+}
+
+message GetnotificationResponse {
+  notification notification = 1;
+}
+
+message ListnotificationsRequest {}
+
+message ListnotificationsResponse {
+  repeated notification notifications = 1;
+}
+
+service notificationService {
+  rpc Create(CreatenotificationRequest) returns (CreatenotificationResponse);
+  rpc Update(UpdatenotificationRequest) returns (UpdatenotificationResponse);
+  rpc Delete(DeletenotificationRequest) returns (DeletenotificationResponse);
+  rpc Get(GetnotificationRequest) returns (GetnotificationResponse);
+  rpc List(ListnotificationsRequest) returns (ListnotificationsResponse);
+}
