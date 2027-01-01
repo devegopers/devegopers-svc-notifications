@@ -23,13 +23,13 @@ func NewMockSpyRepository() MockSpyRepository {
 	}
 }
 
-func (r *MockSpyRepository) Create(model models.notification) error {
+func (r *MockSpyRepository) Create(model models.Notification) error {
 	r.createCalled = true
 
 	return nil
 }
 
-func (r *MockSpyRepository) Update(model models.notification) error {
+func (r *MockSpyRepository) Update(model models.Notification) error {
 	r.updateCalled = true
 
 	return nil
@@ -41,16 +41,16 @@ func (r *MockSpyRepository) Delete(id types.Id) error {
 	return nil
 }
 
-func (r *MockSpyRepository) Get(id types.Id) (models.notification, error) {
+func (r *MockSpyRepository) Get(id types.Id) (models.Notification, error) {
 	r.getCalled = true
 
-	return models.notification{}, nil
+	return models.Notification{}, nil
 }
 
-func (r *MockSpyRepository) List() ([]models.notification, error) {
+func (r *MockSpyRepository) List() ([]models.Notification, error) {
 	r.listCalled = true
 
-	return []models.notification{}, nil
+	return []models.Notification{}, nil
 }
 
 func (r *MockSpyRepository) ListHaveBeenCalled() bool {

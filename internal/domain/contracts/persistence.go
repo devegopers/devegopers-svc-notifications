@@ -6,9 +6,9 @@ import (
 )
 
 type Persistence interface {
-	Create(model models.notification) error
-	Update(model models.notification) error
+	Create(model models.Notification) error
+	Update(model models.Notification) error
 	Delete(id types.Id) error
-	Get(id types.Id) (models.notification, error)
-	List() ([]models.notification, error)
+	Get(id types.Id) (models.Notification, error)
+	List() ([]models.Notification, error)
 }

@@ -59,7 +59,7 @@ func TestPersistenceCRUD(t *testing.T) {
 	}
 
 	now := time.Now().UTC().Truncate(time.Millisecond)
-	notification, errs := models.Newnotification(
+	notification, errs := models.NewNotification(
 		rawID,
 		"como-funciona-el-pre-commit",
 		"Ejecuta gitleaks, snyk y gosec",
@@ -108,7 +108,7 @@ func TestPersistenceCRUD(t *testing.T) {
 
 	// 4. Update
 	updatedAt := now.Add(time.Second)
-	updatednotification, errs := models.Newnotification(
+	updatednotification, errs := models.NewNotification(
 		rawID,
 		tests.ValidSlug+"-updated",
 		tests.ValidDescription+" updated",

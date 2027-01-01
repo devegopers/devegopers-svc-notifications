@@ -14,7 +14,7 @@ import (
 )
 
 type Server struct {
-	UnimplementednotificationServiceServer
+	UnimplementedNotificationServiceServer
 
 	createService application.CreateService
 	updateService application.UpdateService
@@ -48,7 +48,7 @@ func (s *Server) Create(ctx context.Context, req *CreatenotificationRequest) (*C
 	if err != nil {
 		return nil, grpcError(err)
 	}
-	return &CreatenotificationResponse{notification: notificationToProto(model)}, nil
+	return &CreatenotificationResponse{Notification: notificationToProto(model)}, nil
 }
 
 func (s *Server) Update(ctx context.Context, req *UpdatenotificationRequest) (*UpdatenotificationResponse, error) {
@@ -60,7 +60,7 @@ func (s *Server) Update(ctx context.Context, req *UpdatenotificationRequest) (*U
 	if err != nil {
 		return nil, grpcError(err)
 	}
-	return &UpdatenotificationResponse{notification: notificationToProto(model)}, nil
+	return &UpdatenotificationResponse{Notification: notificationToProto(model)}, nil
 }
 
 func (s *Server) Delete(ctx context.Context, req *DeletenotificationRequest) (*DeletenotificationResponse, error) {
@@ -75,7 +75,7 @@ func (s *Server) Get(ctx context.Context, req *GetnotificationRequest) (*Getnoti
 	if err != nil {
 		return nil, grpcError(err)
 	}
-	return &GetnotificationResponse{notification: notificationToProto(model)}, nil
+	return &GetnotificationResponse{Notification: notificationToProto(model)}, nil
 }
 
 func (s *Server) List(ctx context.Context, req *ListnotificationsRequest) (*ListnotificationsResponse, error) {
@@ -84,15 +84,15 @@ func (s *Server) List(ctx context.Context, req *ListnotificationsRequest) (*List
 		return nil, grpcError(err)
 	}
 
-	response := &ListnotificationsResponse{notifications: make([]*notification, 0, len(items))}
+	response := &ListnotificationsResponse{Notifications: make([]*Notification, 0, len(items))}
 	for _, item := range items {
-		response.notifications = append(response.notifications, notificationToProto(item))
+		response.Notifications = append(response.Notifications, notificationToProto(item))
 	}
 	return response, nil
 }
 
-func notificationToProto(model models.notification) *notification {
-	return &notification{
+func notificationToProto(model models.Notification) *Notification {
+	return &Notification{
 		Id:          model.Id,
 		Slug:        model.Slug,
 		Description: model.Description,

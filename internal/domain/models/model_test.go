@@ -15,10 +15,10 @@ func TestModel_ItShouldCreateAResourceOnValidValues(t *testing.T) {
 	slug := "a-valid-slug"
 	tags := "tag1,tag2"
 
-	sut, errs := models.Newnotification(id, slug, description, tags, currentTime, currentTime)
+	sut, errs := models.NewNotification(id, slug, description, tags, currentTime, currentTime)
 
 	assert.Nil(t, errs)
-	assert.IsType(t, models.notification{}, sut)
+	assert.IsType(t, models.Notification{}, sut)
 	assert.Equal(t, id, sut.Id)
 	assert.Equal(t, description, sut.Description)
 	assert.Equal(t, slug, sut.Slug)

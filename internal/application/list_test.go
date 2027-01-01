@@ -16,6 +16,6 @@ func TestList_ItShouldCreateAResources(t *testing.T) {
 	model, err := sut.Do()
 
 	assert.Nil(t, err)
-	assert.IsType(t, []models.notification{}, model)
+	assert.IsType(t, []models.Notification{}, model)
 	assert.True(t, listRepository.ListHaveBeenCalled())
 }

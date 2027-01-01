@@ -15,6 +15,6 @@ func NewListService(repository contracts.Persistence) ListService {
 	}
 }
 
-func (s ListService) Do() ([]models.notification, error) {
+func (s ListService) Do() ([]models.Notification, error) {
 	return s.repository.List()
 }

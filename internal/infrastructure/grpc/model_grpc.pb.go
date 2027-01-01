@@ -19,17 +19,17 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	notificationService_Create_FullMethodName = "/devegoper.svc.golden.v1.notificationService/Create"
-	notificationService_Update_FullMethodName = "/devegoper.svc.golden.v1.notificationService/Update"
-	notificationService_Delete_FullMethodName = "/devegoper.svc.golden.v1.notificationService/Delete"
-	notificationService_Get_FullMethodName    = "/devegoper.svc.golden.v1.notificationService/Get"
-	notificationService_List_FullMethodName   = "/devegoper.svc.golden.v1.notificationService/List"
+	NotificationService_Create_FullMethodName = "/devegoper.svc.golden.v1.notificationService/Create"
+	NotificationService_Update_FullMethodName = "/devegoper.svc.golden.v1.notificationService/Update"
+	NotificationService_Delete_FullMethodName = "/devegoper.svc.golden.v1.notificationService/Delete"
+	NotificationService_Get_FullMethodName    = "/devegoper.svc.golden.v1.notificationService/Get"
+	NotificationService_List_FullMethodName   = "/devegoper.svc.golden.v1.notificationService/List"
 )
 
-// notificationServiceClient is the client API for notificationService service.
+// NotificationServiceClient is the client API for NotificationService service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
-type notificationServiceClient interface {
+type NotificationServiceClient interface {
 	Create(ctx context.Context, in *CreatenotificationRequest, opts ...grpc.CallOption) (*CreatenotificationResponse, error)
 	Update(ctx context.Context, in *UpdatenotificationRequest, opts ...grpc.CallOption) (*UpdatenotificationResponse, error)
 	Delete(ctx context.Context, in *DeletenotificationRequest, opts ...grpc.CallOption) (*DeletenotificationResponse, error)
@@ -41,14 +41,14 @@ type notificationServiceClient struct {
 	cc grpc.ClientConnInterface
 }
 
-func NewnotificationServiceClient(cc grpc.ClientConnInterface) notificationServiceClient {
+func NewNotificationServiceClient(cc grpc.ClientConnInterface) NotificationServiceClient {
 	return &notificationServiceClient{cc}
 }
 
 func (c *notificationServiceClient) Create(ctx context.Context, in *CreatenotificationRequest, opts ...grpc.CallOption) (*CreatenotificationResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(CreatenotificationResponse)
-	err := c.cc.Invoke(ctx, notificationService_Create_FullMethodName, in, out, cOpts...)
+	err := c.cc.Invoke(ctx, NotificationService_Create_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -58,7 +58,7 @@ func (c *notificationServiceClient) Create(ctx context.Context, in *Createnotifi
 func (c *notificationServiceClient) Update(ctx context.Context, in *UpdatenotificationRequest, opts ...grpc.CallOption) (*UpdatenotificationResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(UpdatenotificationResponse)
-	err := c.cc.Invoke(ctx, notificationService_Update_FullMethodName, in, out, cOpts...)
+	err := c.cc.Invoke(ctx, NotificationService_Update_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -68,7 +68,7 @@ func (c *notificationServiceClient) Update(ctx context.Context, in *Updatenotifi
 func (c *notificationServiceClient) Delete(ctx context.Context, in *DeletenotificationRequest, opts ...grpc.CallOption) (*DeletenotificationResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(DeletenotificationResponse)
-	err := c.cc.Invoke(ctx, notificationService_Delete_FullMethodName, in, out, cOpts...)
+	err := c.cc.Invoke(ctx, NotificationService_Delete_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -78,7 +78,7 @@ func (c *notificationServiceClient) Delete(ctx context.Context, in *Deletenotifi
 func (c *notificationServiceClient) Get(ctx context.Context, in *GetnotificationRequest, opts ...grpc.CallOption) (*GetnotificationResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GetnotificationResponse)
-	err := c.cc.Invoke(ctx, notificationService_Get_FullMethodName, in, out, cOpts...)
+	err := c.cc.Invoke(ctx, NotificationService_Get_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -88,184 +88,184 @@ func (c *notificationServiceClient) Get(ctx context.Context, in *Getnotification
 func (c *notificationServiceClient) List(ctx context.Context, in *ListnotificationsRequest, opts ...grpc.CallOption) (*ListnotificationsResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ListnotificationsResponse)
-	err := c.cc.Invoke(ctx, notificationService_List_FullMethodName, in, out, cOpts...)
+	err := c.cc.Invoke(ctx, NotificationService_List_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-// notificationServiceServer is the server API for notificationService service.
-// All implementations must embed UnimplementednotificationServiceServer
+// NotificationServiceServer is the server API for NotificationService service.
+// All implementations must embed UnimplementedNotificationServiceServer
 // for forward compatibility.
-type notificationServiceServer interface {
+type NotificationServiceServer interface {
 	Create(context.Context, *CreatenotificationRequest) (*CreatenotificationResponse, error)
 	Update(context.Context, *UpdatenotificationRequest) (*UpdatenotificationResponse, error)
 	Delete(context.Context, *DeletenotificationRequest) (*DeletenotificationResponse, error)
 	Get(context.Context, *GetnotificationRequest) (*GetnotificationResponse, error)
 	List(context.Context, *ListnotificationsRequest) (*ListnotificationsResponse, error)
-	mustEmbedUnimplementednotificationServiceServer()
+	mustEmbedUnimplementedNotificationServiceServer()
 }
 
-// UnimplementednotificationServiceServer must be embedded to have
+// UnimplementedNotificationServiceServer must be embedded to have
 // forward compatible implementations.
 //
 // NOTE: this should be embedded by value instead of pointer to avoid a nil
 // pointer dereference when methods are called.
-type UnimplementednotificationServiceServer struct{}
+type UnimplementedNotificationServiceServer struct{}
 
-func (UnimplementednotificationServiceServer) Create(context.Context, *CreatenotificationRequest) (*CreatenotificationResponse, error) {
+func (UnimplementedNotificationServiceServer) Create(context.Context, *CreatenotificationRequest) (*CreatenotificationResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Create not implemented")
 }
-func (UnimplementednotificationServiceServer) Update(context.Context, *UpdatenotificationRequest) (*UpdatenotificationResponse, error) {
+func (UnimplementedNotificationServiceServer) Update(context.Context, *UpdatenotificationRequest) (*UpdatenotificationResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Update not implemented")
 }
-func (UnimplementednotificationServiceServer) Delete(context.Context, *DeletenotificationRequest) (*DeletenotificationResponse, error) {
+func (UnimplementedNotificationServiceServer) Delete(context.Context, *DeletenotificationRequest) (*DeletenotificationResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Delete not implemented")
 }
-func (UnimplementednotificationServiceServer) Get(context.Context, *GetnotificationRequest) (*GetnotificationResponse, error) {
+func (UnimplementedNotificationServiceServer) Get(context.Context, *GetnotificationRequest) (*GetnotificationResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Get not implemented")
 }
-func (UnimplementednotificationServiceServer) List(context.Context, *ListnotificationsRequest) (*ListnotificationsResponse, error) {
+func (UnimplementedNotificationServiceServer) List(context.Context, *ListnotificationsRequest) (*ListnotificationsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method List not implemented")
 }
-func (UnimplementednotificationServiceServer) mustEmbedUnimplementednotificationServiceServer() {}
-func (UnimplementednotificationServiceServer) testEmbeddedByValue()                    {}
+func (UnimplementedNotificationServiceServer) mustEmbedUnimplementedNotificationServiceServer() {}
+func (UnimplementedNotificationServiceServer) testEmbeddedByValue()                             {}
 
-// UnsafenotificationServiceServer may be embedded to opt out of forward compatibility for this service.
-// Use of this interface is not recommended, as added methods to notificationServiceServer will
+// UnsafeNotificationServiceServer may be embedded to opt out of forward compatibility for this service.
+// Use of this interface is not recommended, as added methods to NotificationServiceServer will
 // result in compilation errors.
-type UnsafenotificationServiceServer interface {
-	mustEmbedUnimplementednotificationServiceServer()
+type UnsafeNotificationServiceServer interface {
+	mustEmbedUnimplementedNotificationServiceServer()
 }
 
-func RegisternotificationServiceServer(s grpc.ServiceRegistrar, srv notificationServiceServer) {
-	// If the following call panics, it indicates UnimplementednotificationServiceServer was
+func RegisterNotificationServiceServer(s grpc.ServiceRegistrar, srv NotificationServiceServer) {
+	// If the following call panics, it indicates UnimplementedNotificationServiceServer was
 	// embedded by pointer and is nil.  This will cause panics if an
 	// unimplemented method is ever invoked, so we test this at initialization
 	// time to prevent it from happening at runtime later due to I/O.
 	if t, ok := srv.(interface{ testEmbeddedByValue() }); ok {
 		t.testEmbeddedByValue()
 	}
-	s.RegisterService(&notificationService_ServiceDesc, srv)
+	s.RegisterService(&NotificationService_ServiceDesc, srv)
 }
 
-func _notificationService_Create_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _NotificationService_Create_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(CreatenotificationRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(notificationServiceServer).Create(ctx, in)
+		return srv.(NotificationServiceServer).Create(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: notificationService_Create_FullMethodName,
+		FullMethod: NotificationService_Create_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(notificationServiceServer).Create(ctx, req.(*CreatenotificationRequest))
+		return srv.(NotificationServiceServer).Create(ctx, req.(*CreatenotificationRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _notificationService_Update_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _NotificationService_Update_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(UpdatenotificationRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(notificationServiceServer).Update(ctx, in)
+		return srv.(NotificationServiceServer).Update(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: notificationService_Update_FullMethodName,
+		FullMethod: NotificationService_Update_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(notificationServiceServer).Update(ctx, req.(*UpdatenotificationRequest))
+		return srv.(NotificationServiceServer).Update(ctx, req.(*UpdatenotificationRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _notificationService_Delete_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _NotificationService_Delete_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(DeletenotificationRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(notificationServiceServer).Delete(ctx, in)
+		return srv.(NotificationServiceServer).Delete(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: notificationService_Delete_FullMethodName,
+		FullMethod: NotificationService_Delete_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(notificationServiceServer).Delete(ctx, req.(*DeletenotificationRequest))
+		return srv.(NotificationServiceServer).Delete(ctx, req.(*DeletenotificationRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _notificationService_Get_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _NotificationService_Get_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(GetnotificationRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(notificationServiceServer).Get(ctx, in)
+		return srv.(NotificationServiceServer).Get(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: notificationService_Get_FullMethodName,
+		FullMethod: NotificationService_Get_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(notificationServiceServer).Get(ctx, req.(*GetnotificationRequest))
+		return srv.(NotificationServiceServer).Get(ctx, req.(*GetnotificationRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _notificationService_List_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _NotificationService_List_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ListnotificationsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(notificationServiceServer).List(ctx, in)
+		return srv.(NotificationServiceServer).List(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: notificationService_List_FullMethodName,
+		FullMethod: NotificationService_List_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(notificationServiceServer).List(ctx, req.(*ListnotificationsRequest))
+		return srv.(NotificationServiceServer).List(ctx, req.(*ListnotificationsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-// notificationService_ServiceDesc is the grpc.ServiceDesc for notificationService service.
+// NotificationService_ServiceDesc is the grpc.ServiceDesc for NotificationService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
-var notificationService_ServiceDesc = grpc.ServiceDesc{
+var NotificationService_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "devegoper.svc.golden.v1.notificationService",
-	HandlerType: (*notificationServiceServer)(nil),
+	HandlerType: (*NotificationServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
 			MethodName: "Create",
-			Handler:    _notificationService_Create_Handler,
+			Handler:    _NotificationService_Create_Handler,
 		},
 		{
 			MethodName: "Update",
-			Handler:    _notificationService_Update_Handler,
+			Handler:    _NotificationService_Update_Handler,
 		},
 		{
 			MethodName: "Delete",
-			Handler:    _notificationService_Delete_Handler,
+			Handler:    _NotificationService_Delete_Handler,
 		},
 		{
 			MethodName: "Get",
-			Handler:    _notificationService_Get_Handler,
+			Handler:    _NotificationService_Get_Handler,
 		},
 		{
 			MethodName: "List",
-			Handler:    _notificationService_List_Handler,
+			Handler:    _NotificationService_List_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

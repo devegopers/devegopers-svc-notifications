@@ -17,7 +17,7 @@ func TestGet_ItShouldCreateAResourceOnValidValues(t *testing.T) {
 	model, err := sut.Do(tests.ValidId)
 
 	assert.Nil(t, err)
-	assert.IsType(t, models.notification{}, model)
+	assert.IsType(t, models.Notification{}, model)
 	assert.True(t, getRepository.GetHaveBeenCalled())
 }
 

@@ -5,7 +5,7 @@ import (
 	"time"
 )
 
-type notification struct {
+type Notification struct {
 	Id          string
 	Slug        string
 	Description string
@@ -14,7 +14,7 @@ type notification struct {
 	UpdatedAt   time.Time
 }
 
-func Newnotification(id, slug, description, tags string, createdAt, updatedAt time.Time) (notification, []error) {
+func NewNotification(id, slug, description, tags string, createdAt, updatedAt time.Time) (Notification, []error) {
 	var errs []error = []error{}
 
 	validId, err := types.NewIdFromString(id)
@@ -38,10 +38,10 @@ func Newnotification(id, slug, description, tags string, createdAt, updatedAt ti
 	}
 
 	if len(errs) > 0 {
-		return notification{}, errs
+		return Notification{}, errs
 	}
 
-	return notification{
+	return Notification{
 		Id:          validId.Value(),
 		Slug:        validSlug.Value(),
 		Description: validDescription.Value(),

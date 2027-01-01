@@ -19,7 +19,7 @@ func NewCreateService(repository contracts.Persistence) CreateService {
 }
 
 func (s CreateService) Do(id, slug, description, tags string) error {
-	model, errs := models.Newnotification(id, slug, description, tags, time.Now(), time.Now())
+	model, errs := models.NewNotification(id, slug, description, tags, time.Now(), time.Now())
 	if len(errs) > 0 {
 		var errStrings []string
 		for _, err := range errs {

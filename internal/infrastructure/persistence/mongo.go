@@ -101,7 +101,7 @@ type notificationDocument struct {
 	UpdatedAt   time.Time `bson:"updated_at"`
 }
 
-func toDocument(m models.notification) notificationDocument {
+func toDocument(m models.Notification) notificationDocument {
 	return notificationDocument{
 		ID:          m.Id,
 		Slug:        m.Slug,
@@ -112,8 +112,8 @@ func toDocument(m models.notification) notificationDocument {
 	}
 }
 
-func toModel(doc notificationDocument) models.notification {
-	return models.notification{
+func toModel(doc notificationDocument) models.Notification {
+	return models.Notification{
 		Id:          doc.ID,
 		Slug:        doc.Slug,
 		Description: doc.Description,
@@ -123,7 +123,7 @@ func toModel(doc notificationDocument) models.notification {
 	}
 }
 
-func (p *MongoRepository) Create(model models.notification) error {
+func (p *MongoRepository) Create(model models.Notification) error {
 	ctx, cancel := context.WithTimeout(context.Background(), p.timeout)
 	defer cancel()
 
@@ -134,7 +134,7 @@ func (p *MongoRepository) Create(model models.notification) error {
 	return nil
 }
 
-func (p *MongoRepository) Update(model models.notification) error {
+func (p *MongoRepository) Update(model models.Notification) error {
 	ctx, cancel := context.WithTimeout(context.Background(), p.timeout)
 	defer cancel()
 
@@ -173,7 +173,7 @@ func (p *MongoRepository) Delete(id types.Id) error {
 	return nil
 }
 
-func (p *MongoRepository) Get(id types.Id) (models.notification, error) {
+func (p *MongoRepository) Get(id types.Id) (models.Notification, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), p.timeout)
 	defer cancel()
 
@@ -182,15 +182,15 @@ func (p *MongoRepository) Get(id types.Id) (models.notification, error) {
 	err := p.collection.FindOne(ctx, filter).Decode(&doc)
 	if err != nil {
 		if errors.Is(err, mongo.ErrNoDocuments) {
-			return models.notification{}, fmt.Errorf("get notification %s: %w", id.Value(), ErrNotFound)
+			return models.Notification{}, fmt.Errorf("get notification %s: %w", id.Value(), ErrNotFound)
 		}
-		return models.notification{}, fmt.Errorf("get notification: %w", err)
+		return models.Notification{}, fmt.Errorf("get notification: %w", err)
 	}
 
 	return toModel(doc), nil
 }
 
-func (p *MongoRepository) List() ([]models.notification, error) {
+func (p *MongoRepository) List() ([]models.Notification, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), p.timeout)
 	defer cancel()
 
@@ -207,7 +207,7 @@ func (p *MongoRepository) List() ([]models.notification, error) {
 		return nil, fmt.Errorf("decode notifications: %w", err)
 	}
 
-	result := make([]models.notification, 0, len(docs))
+	result := make([]models.Notification, 0, len(docs))
 	for _, doc := range docs {
 		result = append(result, toModel(doc))
 	}

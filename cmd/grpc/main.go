@@ -50,7 +50,7 @@ func main() {
 	server := grpcgo.NewServer(
 		grpcgo.ChainUnaryInterceptor(),
 	)
-	infrastructuregrpc.RegisternotificationServiceServer(server, infrastructuregrpc.NewServer(
+	infrastructuregrpc.RegisterNotificationServiceServer(server, infrastructuregrpc.NewServer(
 		createService,
 		updateService,
 		deleteService,

@@ -16,10 +16,10 @@ func NewGetService(repository contracts.Persistence) GetService {
 	}
 }
 
-func (s GetService) Do(id string) (models.notification, error) {
+func (s GetService) Do(id string) (models.Notification, error) {
 	validId, err := types.NewIdFromString(id)
 	if err != nil {
-		return models.notification{}, err
+		return models.Notification{}, err
 	}
 
 	return s.repository.Get(validId)

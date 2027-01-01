@@ -129,7 +129,7 @@ type notificationPayload struct {
 	UpdatedAt   time.Time `json:"updated_at,omitempty"`
 }
 
-func fromModel(m models.notification) notificationPayload {
+func fromModel(m models.Notification) notificationPayload {
 	return notificationPayload{
 		Id:          m.Id,
 		Slug:        m.Slug,

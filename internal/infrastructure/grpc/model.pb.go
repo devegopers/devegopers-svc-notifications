@@ -22,7 +22,7 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-type notification struct {
+type Notification struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	Slug          string                 `protobuf:"bytes,2,opt,name=slug,proto3" json:"slug,omitempty"`
@@ -34,20 +34,20 @@ type notification struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *notification) Reset() {
-	*x = notification{}
+func (x *Notification) Reset() {
+	*x = Notification{}
 	mi := &file_model_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *notification) String() string {
+func (x *Notification) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*notification) ProtoMessage() {}
+func (*Notification) ProtoMessage() {}
 
-func (x *notification) ProtoReflect() protoreflect.Message {
+func (x *Notification) ProtoReflect() protoreflect.Message {
 	mi := &file_model_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -59,47 +59,47 @@ func (x *notification) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use notification.ProtoReflect.Descriptor instead.
-func (*notification) Descriptor() ([]byte, []int) {
+// Deprecated: Use Notification.ProtoReflect.Descriptor instead.
+func (*Notification) Descriptor() ([]byte, []int) {
 	return file_model_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *notification) GetId() string {
+func (x *Notification) GetId() string {
 	if x != nil {
 		return x.Id
 	}
 	return ""
 }
 
-func (x *notification) GetSlug() string {
+func (x *Notification) GetSlug() string {
 	if x != nil {
 		return x.Slug
 	}
 	return ""
 }
 
-func (x *notification) GetDescription() string {
+func (x *Notification) GetDescription() string {
 	if x != nil {
 		return x.Description
 	}
 	return ""
 }
 
-func (x *notification) GetTags() string {
+func (x *Notification) GetTags() string {
 	if x != nil {
 		return x.Tags
 	}
 	return ""
 }
 
-func (x *notification) GetCreatedAt() *timestamppb.Timestamp {
+func (x *Notification) GetCreatedAt() *timestamppb.Timestamp {
 	if x != nil {
 		return x.CreatedAt
 	}
 	return nil
 }
 
-func (x *notification) GetUpdatedAt() *timestamppb.Timestamp {
+func (x *Notification) GetUpdatedAt() *timestamppb.Timestamp {
 	if x != nil {
 		return x.UpdatedAt
 	}
@@ -176,7 +176,7 @@ func (x *CreatenotificationRequest) GetTags() string {
 
 type CreatenotificationResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	notification           *notification                   `protobuf:"bytes,1,opt,name=notification,proto3" json:"notification,omitempty"`
+	Notification  *Notification          `protobuf:"bytes,1,opt,name=notification,proto3" json:"notification,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -211,9 +211,9 @@ func (*CreatenotificationResponse) Descriptor() ([]byte, []int) {
 	return file_model_proto_rawDescGZIP(), []int{2}
 }
 
-func (x *CreatenotificationResponse) Getnotification() *notification {
+func (x *CreatenotificationResponse) GetNotification() *Notification {
 	if x != nil {
-		return x.notification
+		return x.Notification
 	}
 	return nil
 }
@@ -288,7 +288,7 @@ func (x *UpdatenotificationRequest) GetTags() string {
 
 type UpdatenotificationResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	notification           *notification                   `protobuf:"bytes,1,opt,name=notification,proto3" json:"notification,omitempty"`
+	Notification  *Notification          `protobuf:"bytes,1,opt,name=notification,proto3" json:"notification,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -323,9 +323,9 @@ func (*UpdatenotificationResponse) Descriptor() ([]byte, []int) {
 	return file_model_proto_rawDescGZIP(), []int{4}
 }
 
-func (x *UpdatenotificationResponse) Getnotification() *notification {
+func (x *UpdatenotificationResponse) GetNotification() *Notification {
 	if x != nil {
-		return x.notification
+		return x.Notification
 	}
 	return nil
 }
@@ -464,7 +464,7 @@ func (x *GetnotificationRequest) GetId() string {
 
 type GetnotificationResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	notification           *notification                   `protobuf:"bytes,1,opt,name=notification,proto3" json:"notification,omitempty"`
+	Notification  *Notification          `protobuf:"bytes,1,opt,name=notification,proto3" json:"notification,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -499,9 +499,9 @@ func (*GetnotificationResponse) Descriptor() ([]byte, []int) {
 	return file_model_proto_rawDescGZIP(), []int{8}
 }
 
-func (x *GetnotificationResponse) Getnotification() *notification {
+func (x *GetnotificationResponse) GetNotification() *Notification {
 	if x != nil {
-		return x.notification
+		return x.Notification
 	}
 	return nil
 }
@@ -544,7 +544,7 @@ func (*ListnotificationsRequest) Descriptor() ([]byte, []int) {
 
 type ListnotificationsResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	notifications          []*notification                 `protobuf:"bytes,1,rep,name=notifications,proto3" json:"notifications,omitempty"`
+	Notifications []*Notification        `protobuf:"bytes,1,rep,name=notifications,proto3" json:"notifications,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -579,9 +579,9 @@ func (*ListnotificationsResponse) Descriptor() ([]byte, []int) {
 	return file_model_proto_rawDescGZIP(), []int{10}
 }
 
-func (x *ListnotificationsResponse) Getnotifications() []*notification {
+func (x *ListnotificationsResponse) GetNotifications() []*Notification {
 	if x != nil {
-		return x.notifications
+		return x.Notifications
 	}
 	return nil
 }
@@ -590,8 +590,8 @@ var File_model_proto protoreflect.FileDescriptor
 
 const file_model_proto_rawDesc = "" +
 	"\n" +
-	"\vmodel.proto\x12\x17devegoper.svc.golden.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\xd5\x01\n" +
-	"\x03notification\x12\x0e\n" +
+	"\vmodel.proto\x12\x17devegoper.svc.golden.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\xde\x01\n" +
+	"\fnotification\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04slug\x18\x02 \x01(\tR\x04slug\x12 \n" +
 	"\vdescription\x18\x03 \x01(\tR\vdescription\x12\x12\n" +
@@ -599,39 +599,38 @@ const file_model_proto_rawDesc = "" +
 	"\n" +
 	"created_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
 	"\n" +
-	"updated_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"l\n" +
-	"\x10CreatenotificationRequest\x12\x0e\n" +
+	"updated_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"u\n" +
+	"\x19CreatenotificationRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04slug\x18\x02 \x01(\tR\x04slug\x12 \n" +
 	"\vdescription\x18\x03 \x01(\tR\vdescription\x12\x12\n" +
-	"\x04tags\x18\x04 \x01(\tR\x04tags\"C\n" +
-	"\x11CreatenotificationResponse\x12.\n" +
-	"\x03notification\x18\x01 \x01(\v2\x1c.devegoper.svc.golden.v1.notificationR\x03notification\"l\n" +
-	"\x10UpdatenotificationRequest\x12\x0e\n" +
+	"\x04tags\x18\x04 \x01(\tR\x04tags\"g\n" +
+	"\x1aCreatenotificationResponse\x12I\n" +
+	"\fnotification\x18\x01 \x01(\v2%.devegoper.svc.golden.v1.notificationR\fnotification\"u\n" +
+	"\x19UpdatenotificationRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04slug\x18\x02 \x01(\tR\x04slug\x12 \n" +
 	"\vdescription\x18\x03 \x01(\tR\vdescription\x12\x12\n" +
-	"\x04tags\x18\x04 \x01(\tR\x04tags\"C\n" +
-	"\x11UpdatenotificationResponse\x12.\n" +
-	"\x03notification\x18\x01 \x01(\v2\x1c.devegoper.svc.golden.v1.notificationR\x03notification\"\"\n" +
-	"\x10DeletenotificationRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\"-\n" +
-	"\x11DeletenotificationResponse\x12\x18\n" +
-	"\adeleted\x18\x01 \x01(\bR\adeleted\"\x1f\n" +
-	"\rGetnotificationRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\"@\n" +
-	"\x0eGetnotificationResponse\x12.\n" +
-	"\x03notification\x18\x01 \x01(\v2\x1c.devegoper.svc.golden.v1.notificationR\x03notification\"\x11\n" +
-	"\x0fListnotificationsRequest\"D\n" +
-	"\x10ListnotificationsResponse\x120\n" +
-	"\x04notifications\x18\x01 \x03(\v2\x1c.devegoper.svc.golden.v1.notificationR\x04notifications2\xe4\x03\n" +
-	"\n" +
-	"notificationService\x12_\n" +
-	"\x06Create\x12).devegoper.svc.golden.v1.CreatenotificationRequest\x1a*.devegoper.svc.golden.v1.CreatenotificationResponse\x12_\n" +
-	"\x06Update\x12).devegoper.svc.golden.v1.UpdatenotificationRequest\x1a*.devegoper.svc.golden.v1.UpdatenotificationResponse\x12_\n" +
-	"\x06Delete\x12).devegoper.svc.golden.v1.DeletenotificationRequest\x1a*.devegoper.svc.golden.v1.DeletenotificationResponse\x12V\n" +
-	"\x03Get\x12&.devegoper.svc.golden.v1.GetnotificationRequest\x1a'.devegoper.svc.golden.v1.GetnotificationResponse\x12[\n" +
-	"\x04List\x12(.devegoper.svc.golden.v1.ListnotificationsRequest\x1a).devegoper.svc.golden.v1.ListnotificationsResponseB9Z7devegopers-svc-notifications/internal/infrastructure/grpc/pb;pbb\x06proto3"
+	"\x04tags\x18\x04 \x01(\tR\x04tags\"g\n" +
+	"\x1aUpdatenotificationResponse\x12I\n" +
+	"\fnotification\x18\x01 \x01(\v2%.devegoper.svc.golden.v1.notificationR\fnotification\"+\n" +
+	"\x19DeletenotificationRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\"6\n" +
+	"\x1aDeletenotificationResponse\x12\x18\n" +
+	"\adeleted\x18\x01 \x01(\bR\adeleted\"(\n" +
+	"\x16GetnotificationRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\"d\n" +
+	"\x17GetnotificationResponse\x12I\n" +
+	"\fnotification\x18\x01 \x01(\v2%.devegoper.svc.golden.v1.notificationR\fnotification\"\x1a\n" +
+	"\x18ListnotificationsRequest\"h\n" +
+	"\x19ListnotificationsResponse\x12K\n" +
+	"\rnotifications\x18\x01 \x03(\v2%.devegoper.svc.golden.v1.notificationR\rnotifications2\xc7\x04\n" +
+	"\x13notificationService\x12q\n" +
+	"\x06Create\x122.devegoper.svc.golden.v1.CreatenotificationRequest\x1a3.devegoper.svc.golden.v1.CreatenotificationResponse\x12q\n" +
+	"\x06Update\x122.devegoper.svc.golden.v1.UpdatenotificationRequest\x1a3.devegoper.svc.golden.v1.UpdatenotificationResponse\x12q\n" +
+	"\x06Delete\x122.devegoper.svc.golden.v1.DeletenotificationRequest\x1a3.devegoper.svc.golden.v1.DeletenotificationResponse\x12h\n" +
+	"\x03Get\x12/.devegoper.svc.golden.v1.GetnotificationRequest\x1a0.devegoper.svc.golden.v1.GetnotificationResponse\x12m\n" +
+	"\x04List\x121.devegoper.svc.golden.v1.ListnotificationsRequest\x1a2.devegoper.svc.golden.v1.ListnotificationsResponseBAZ?devegopers-svc-notifications/internal/infrastructure/grpc/pb;pbb\x06proto3"
 
 var (
 	file_model_proto_rawDescOnce sync.Once
@@ -647,18 +646,18 @@ func file_model_proto_rawDescGZIP() []byte {
 
 var file_model_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
 var file_model_proto_goTypes = []any{
-	(*notification)(nil),                   // 0: devegoper.svc.golden.v1.notification
-	(*CreatenotificationRequest)(nil),      // 1: devegoper.svc.golden.v1.CreatenotificationRequest
-	(*CreatenotificationResponse)(nil),     // 2: devegoper.svc.golden.v1.CreatenotificationResponse
-	(*UpdatenotificationRequest)(nil),      // 3: devegoper.svc.golden.v1.UpdatenotificationRequest
-	(*UpdatenotificationResponse)(nil),     // 4: devegoper.svc.golden.v1.UpdatenotificationResponse
-	(*DeletenotificationRequest)(nil),      // 5: devegoper.svc.golden.v1.DeletenotificationRequest
-	(*DeletenotificationResponse)(nil),     // 6: devegoper.svc.golden.v1.DeletenotificationResponse
-	(*GetnotificationRequest)(nil),         // 7: devegoper.svc.golden.v1.GetnotificationRequest
-	(*GetnotificationResponse)(nil),        // 8: devegoper.svc.golden.v1.GetnotificationResponse
-	(*ListnotificationsRequest)(nil),       // 9: devegoper.svc.golden.v1.ListnotificationsRequest
-	(*ListnotificationsResponse)(nil),      // 10: devegoper.svc.golden.v1.ListnotificationsResponse
-	(*timestamppb.Timestamp)(nil), // 11: google.protobuf.Timestamp
+	(*Notification)(nil),               // 0: devegoper.svc.golden.v1.notification
+	(*CreatenotificationRequest)(nil),  // 1: devegoper.svc.golden.v1.CreatenotificationRequest
+	(*CreatenotificationResponse)(nil), // 2: devegoper.svc.golden.v1.CreatenotificationResponse
+	(*UpdatenotificationRequest)(nil),  // 3: devegoper.svc.golden.v1.UpdatenotificationRequest
+	(*UpdatenotificationResponse)(nil), // 4: devegoper.svc.golden.v1.UpdatenotificationResponse
+	(*DeletenotificationRequest)(nil),  // 5: devegoper.svc.golden.v1.DeletenotificationRequest
+	(*DeletenotificationResponse)(nil), // 6: devegoper.svc.golden.v1.DeletenotificationResponse
+	(*GetnotificationRequest)(nil),     // 7: devegoper.svc.golden.v1.GetnotificationRequest
+	(*GetnotificationResponse)(nil),    // 8: devegoper.svc.golden.v1.GetnotificationResponse
+	(*ListnotificationsRequest)(nil),   // 9: devegoper.svc.golden.v1.ListnotificationsRequest
+	(*ListnotificationsResponse)(nil),  // 10: devegoper.svc.golden.v1.ListnotificationsResponse
+	(*timestamppb.Timestamp)(nil),      // 11: google.protobuf.Timestamp
 }
 var file_model_proto_depIdxs = []int32{
 	11, // 0: devegoper.svc.golden.v1.notification.created_at:type_name -> google.protobuf.Timestamp
